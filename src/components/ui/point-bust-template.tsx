@@ -32,6 +32,8 @@ export type PointBustTemplateProps = {
   points?: number
   projects?: [PointBustCard, PointBustCard]
   assetBase?: string
+  /** URL of the bust's depth image. Defaults to `head.webp` under `assetBase`. */
+  headSrc?: string
   className?: string
   style?: React.CSSProperties
 }
@@ -223,6 +225,7 @@ export default function PointBustTemplate({
   points = 26000,
   projects = DEFAULT_PROJECTS,
   assetBase = BASE,
+  headSrc,
   className,
   style,
 }: PointBustTemplateProps) {
@@ -369,7 +372,7 @@ export default function PointBustTemplate({
     img.onerror = () => {
       root.dataset.ready = ""
     }
-    img.src = assetBase + "head.webp"
+    img.src = headSrc || assetBase + "head.webp"
     // the chrome fades in after the points start to gather, or after a moment if the bust is slow
     const readyTimer = window.setTimeout(() => (root.dataset.ready = ""), 2600)
 
@@ -649,7 +652,7 @@ export default function PointBustTemplate({
       material.dispose()
       renderer?.dispose()
     }
-  }, [headline, points, assetBase, startTyping])
+  }, [headline, points, assetBase, headSrc, startTyping])
 
   React.useEffect(() => {
     // closed, the menu is out of the tab order and the accessibility tree (React 18 has no inert prop)
