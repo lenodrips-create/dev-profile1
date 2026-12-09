@@ -713,7 +713,7 @@ export default function PointBustTemplate({
               <span className="pb-sep" />
               <span className="pb-status">
                 <i />
-                Kedhar is building
+                {name} is building
               </span>
               <span className="pb-sep pb-wide" />
               {SECTIONS.map((x) => (
@@ -803,7 +803,7 @@ export default function PointBustTemplate({
             <div className="pb-flow">
               <div className="pb-pills"><span className="pb-chip"><i />In the details</span><span className="pb-meta">Process</span></div>
               <h2 className="pb-h2">
-                Kedhar keeps every detail.
+                {name} keeps every detail.
                 <br />
                 <span>Nothing slips between calls.</span>
               </h2>
